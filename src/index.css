@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-plum-950: #1D0B2C;
+  --color-plum-900: #26103A;
+  --color-plum-800: #2B1240;
+  --color-plum-700: #3D1A5A;
+  --color-orchid-700: #572166;
+  --color-orchid-600: #6B2D7B;
+  --color-peach-300: #F8C0A6;
+  --color-peach-400: #F4A27F;
+  --color-peach-500: #E88961;
+  --color-violet-600: #6149C0;
+  --color-rose-600: #B8336A;
+  --color-canvas: #FAF7FC;
+  --color-canvas-tint: #F3ECF8;
+  --color-ink: #1E1229;
+  --color-muted: #584966;
+  --color-hairline: #E2D7EA;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 4rem;
+    background-color: var(--color-plum-950);
+  }
+
+  body {
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-peach-400);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Enhanced photographic clarity filter combining gentle unsharp mask & micro-contrast */
+.photo-clarity-hero {
+  filter: url(#editorial-clarity) contrast(1.05) saturate(1.06) brightness(1.01);
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.photo-clarity-desk {
+  filter: url(#editorial-clarity-strong) contrast(1.06) saturate(1.05) brightness(1.02);
+  image-rendering: -webkit-optimize-contrast;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
